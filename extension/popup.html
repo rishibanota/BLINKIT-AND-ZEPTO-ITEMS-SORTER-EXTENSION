@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Per-Gram Price Panel</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; width: 260px; margin: 0; padding: 14px; color: #1b1b1b; }
+    h1 { font-size: 14px; margin: 0 0 4px; }
+    p { font-size: 11px; color: #666; line-height: 1.45; margin: 0 0 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    label { font-size: 12px; font-weight: 600; }
+    button { font: inherit; font-size: 12px; font-weight: 600; background: #0f9d58; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; width: 100%; }
+    button:hover { background: #0b7d46; }
+    .status { font-size: 11px; color: #888; margin-top: 10px; text-align: center; }
+    .hint { font-size: 11px; color: #999; margin-top: 12px; border-top: 1px solid #eee; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>₹/g Price Panel</h1>
+  <p>Reads products on Blinkit &amp; Zepto search pages and shows price per gram on the right side.</p>
+  <div class="row">
+    <label for="pp-toggle">Enable panel</label>
+    <input type="checkbox" id="pp-toggle" checked>
+  </div>
+  <button id="pp-scan">Scan page now</button>
+  <div class="status" id="pp-status"></div>
+  <div class="hint">Works on blinkit.com and zepto.com. Open a search results page to see it.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

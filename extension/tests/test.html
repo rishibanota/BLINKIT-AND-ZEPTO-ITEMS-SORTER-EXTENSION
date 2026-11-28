@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Pending</title></head>
+<body>
+<div id="fixture">
+  <div class="cart">0 items · ₹ 0 · View Cart</div>
+  <div class="product">
+    <div class="name">Dam Good Fish Rohu Curry Cut with Head</div>
+    <div class="pack">500 g</div>
+    <div class="prices"><div>₹184</div><div>₹249</div></div>
+    <button>ADD</button>
+  </div>
+  <div class="product">
+    <div class="name">Cambay Tiger Catla Fish Bengali Cut With Head</div>
+    <div class="pack">2 x 500 g</div>
+    <div class="prices"><div>₹353</div><div>₹558</div></div>
+    <button>ADD</button>
+  </div>
+  <div class="product">
+    <div class="name">Relish Tilapia Whole And Cleaned</div>
+    <div class="pack">1 pack (2 pcs)</div>
+    <div class="prices"><div>₹99</div><div>₹120</div></div>
+    <button>ADD</button>
+  </div>
+  <div id="pp-panel">
+    <button id="pp-launcher" title="Show per-gram prices">₹/g</button>
+    <div>₹0.33/g</div>
+    <div>Cambay Tiger Norwegian Salmon Fish Fillet</div>
+    <div>250 g</div>
+    <div>₹1800.00</div>
+  </div>
+  <script id="bad-inline-script">
+var a = 1;
+window.grofers = {};
+₹1
+5kg
+  </script>
+</div>
+<pre id="results"></pre>
+<script src="../parse.js"></script>
+<script>
+(function () {
+  const out = [];
+  function t(name, fn) {
+    try { fn(); out.push('PASS ' + name); }
+    catch (e) { out.push('FAIL ' + name + ' :: ' + e.message); }
+  }
+  function eq(a, b) {
+    if (JSON.stringify(a) !== JSON.stringify(b)) {
+      throw new Error('expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a));
+    }
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || 'expected truthy'); }
+
+  const P = window.__PricePanelParse;
+
+  t('parseWeight: 1 pack (2 kg) is 2000 g weight', function () {
+    eq(P.parseWeight('1 pack (2 kg)'), { grams: 2000, unitType: 'weight' });
+  });
+  t('parseWeight: 1 pack (500 g) is 500 g weight', function () {
+    eq(P.parseWeight('1 pack (500 g)'), { grams: 500, unitType: 'weight' });
+  });
+  t('parseWeight: 1 pack (1 L) is 1000 ml volume', function () {
+    eq(P.parseWeight('1 pack (1 L)'), { grams: 1000, unitType: 'volume' });
+  });
+  t('parseWeight: existing multipliers still work', function () {
+    eq(P.parseWeight('2 x 450 g'), { grams: 900, unitType: 'weight' });
+  });
+  t('parseWeight: empty text is unknown', function () {
+    eq(P.parseWeight(''), { grams: null, unitType: 'unknown' });
+  });
+  t('parseWeight: parenthesised piece count is not reduced to 1', function () {
+    eq(P.parseWeight('1 pack (2 pcs)'), { grams: 2, unitType: 'count' });
+  });
+  t('parseWeight: pack weight ranges use the lower bound', function () {
+    eq(P.parseWeight('1 pack (400-420 g)'), { grams: 400, unitType: 'weight' });
+  });
+
+  t('parseZepto: pack with parenthesized kg converts by weight', function () {
+    const data = { layout: [{ data: { resolver: { data: { items: [
+      { productResponse: {
+        product: { name: 'Superior MP Wheat Atta' },
+        productVariant: { id: 'v1', unitOfMeasure: 'PIECE', packsize: 1, formattedPacksize: '1 pack (2 kg)' },
+        sellingPrice: 11700, mrp: 12000
+      } }
+    ] } } } }] };
+    const r = P.parseResponse(data, 'https://bff-gateway.zepto.com/user-search-service/api/v3/search');
+    eq(r.length, 1);
+    eq(r[0].grams, 2000);
+    eq(r[0].unitType, 'weight');
+    eq(Math.round(r[0].pricePerUnit * 100) / 100, 0.06);
+  });
+
+  t('parseBlinkit: valid product keeps clean values', function () {
+    const data = { response: { snippets: [{ data: {
+      identity: { id: 'abc' }, name: { text: 'Fish' }, variant: { text: '500 g' },
+      normal_price: { text: '₹184' }, mrp: { text: '₹249' }
+    } }] } };
+    const r = P.parseResponse(data, 'https://blinkit.com/v1/layout/search');
+    eq(r.length, 1);
+    eq(r[0].price, 184);
+    eq(r[0].pricePerUnit, 0.368);
+  });
+
+  t('parseResponse: rejects zero and malformed prices', function () {
+    const z = { layout: [{ data: { resolver: { data: { items: [
+      { productResponse: { product: { name: 'Bad' }, productVariant: { id: 'x', formattedPacksize: '1 kg' }, sellingPrice: 0 } }
+    ] } } } }] };
+    eq(P.parseResponse(z, 'https://bff-gateway.zepto.com/search').length, 0);
+    const b = { response: { snippets: [{ data: {
+      identity: { id: 'y' }, name: { text: 'Bad' }, variant: { text: '1 kg' }, normal_price: { text: '₹abc' }
+    } }] } };
+    eq(P.parseResponse(b, 'https://blinkit.com/v1/layout/search').length, 0);
+  });
+
+  t('isValidProduct: rejects bad derived values', function () {
+    ok(typeof P.isValidProduct === 'function', 'isValidProduct missing');
+    eq(P.isValidProduct({ name: 'X', price: 0, grams: 10, pricePerUnit: 0, unitType: 'weight' }), false);
+    eq(P.isValidProduct({ name: 'X', price: 10, grams: 0, pricePerUnit: 0, unitType: 'weight' }), false);
+    eq(P.isValidProduct({ name: 'X', price: 10, grams: 10, pricePerUnit: NaN, unitType: 'weight' }), false);
+    eq(P.isValidProduct({ name: 'XY', price: 10, grams: 10, pricePerUnit: 1, unitType: 'weight' }), true);
+  });
+
+  t('extractFromDOM: ignores cart zero and our own panel, finds 3 real products', function () {
+    ok(typeof P.extractFromDOM === 'function', 'extractFromDOM missing');
+    const found = P.extractFromDOM(document, 'Blinkit');
+    eq(found.length, 3);
+    const names = found.map(function (p) { return p.name; }).sort();
+    eq(names, [
+      'Cambay Tiger Catla Fish Bengali Cut With Head',
+      'Dam Good Fish Rohu Curry Cut with Head',
+      'Relish Tilapia Whole And Cleaned'
+    ]);
+    eq(found.find(function (p) { return p.name.indexOf('Dam Good') === 0; }).price, 184);
+    eq(found.find(function (p) { return p.name.indexOf('Cambay') === 0; }).grams, 1000);
+    const tilapia = found.find(function (p) { return p.name.indexOf('Relish') === 0; });
+    eq(tilapia.grams, 2);
+    eq(tilapia.pricePerUnit, 49.5);
+  });
+
+  const pre = document.getElementById('results');
+  pre.textContent = out.join('\n');
+  document.title = out.some(function (l) { return l.indexOf('FAIL') === 0; }) ? 'RED' : 'GREEN';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* Scoped styles for the injected price panel. */
+#pp-panel, #pp-launcher {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+#pp-panel *, #pp-launcher * { box-sizing: border-box; }
+
+#pp-launcher {
+  position: fixed;
+  right: 0;
+  top: 120px;
+  z-index: 2147483646;
+  background: #0f9d58;
+  color: #fff;
+  border: 0;
+  border-radius: 10px 0 0 10px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  cursor: pointer;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, .22);
+  writing-mode: vertical-rl;
+}
+
+#pp-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 350px;
+  max-width: 92vw;
+  height: 100vh;
+  z-index: 2147483647;
+  background: #ffffff;
+  color: #1b1b1b;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, .18);
+  border-left: 1px solid #ececec;
+}
+#pp-panel.pp-hidden, #pp-launcher.pp-hidden { display: none !important; }
+
+.pp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 12px;
+  background: linear-gradient(135deg, #0f9d58, #0b7d46);
+  color: #fff;
+}
+.pp-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pp-mark {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.pp-h1 { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.pp-sub { font-size: 11px; opacity: .88; margin-top: 2px; }
+.pp-icon {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.pp-icon:hover { background: rgba(255, 255, 255, .16); }
+
+.pp-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+}
+.pp-sort-label { font-size: 12px; color: #555; display: flex; align-items: center; gap: 6px; }
+#pp-sort {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+  padding: 3px 6px;
+  background: #fff;
+  color: #222;
+}
+.pp-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b7d46;
+  background: #fff;
+  border: 1px solid #bfe3cd;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.pp-btn:hover { background: #eaf7ef; }
+
+.pp-list { flex: 1 1 auto; overflow-y: auto; padding: 6px 0 10px; }
+.pp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid #f2f2f2;
+}
+.pp-row:hover { background: #f7fbf8; }
+.pp-best { background: #eef9f1; box-shadow: inset 3px 0 0 #0f9d58; }
+.pp-best:hover { background: #e5f5ea; }
+
+.pp-rank {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.pp-best .pp-rank { background: #0f9d58; color: #fff; }
+
+.pp-info { flex: 1 1 auto; min-width: 0; }
+.pp-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.pp-meta { font-size: 11px; color: #777; margin-top: 3px; line-height: 1.3; }
+
+.pp-rate { flex: 0 0 auto; text-align: right; margin-left: auto; }
+.pp-rate-main { font-size: 14px; font-weight: 800; color: #0b7d46; white-space: nowrap; }
+.pp-best .pp-rate-main { color: #08703d; }
+.pp-rate-sub { font-size: 10px; color: #888; margin-top: 2px; white-space: nowrap; }
+
+.pp-empty { padding: 26px 20px; text-align: center; color: #777; font-size: 13px; line-height: 1.5; }
+.pp-foot { padding: 9px 12px; font-size: 10px; color: #999; border-top: 1px solid #eee; background: #fafafa; }
