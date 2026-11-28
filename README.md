@@ -22,8 +22,8 @@ The panel reads only the products already loaded in your browser tab. It needs n
 
 ## Files
 
-- `extension/` — the folder Chrome loads
-- `extension/tests/test.html` — open in Chrome to run the parser checks
+- `extension/`: the folder Chrome loads
+- `extension/tests/test.html`: open in Chrome to run the parser checks
 
 ## Checks
 
