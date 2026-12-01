@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Per-Gram Price Panel (Blinkit & Zepto)",
-  "version": "1.0.0",
-  "description": "Shows price per gram/ml/piece for products on Blinkit and Zepto search pages in a side panel.",
+  "version": "1.1.0",
+  "description": "Shows the true price per gram/ml/piece for products on Blinkit and Zepto home, search and category pages.",
   "permissions": ["storage"],
   "host_permissions": [
     "*://blinkit.com/*",

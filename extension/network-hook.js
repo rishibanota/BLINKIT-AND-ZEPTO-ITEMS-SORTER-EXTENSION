@@ -8,13 +8,21 @@
 
   function post(products, url) {
     try {
-      window.postMessage({ __pricePanel: true, type: "PRODUCTS", products: products, url: url }, "*");
+      window.postMessage({
+        __pricePanel: true,
+        type: "PRODUCTS",
+        products: products,
+        url: url,
+        pageUrl: location.href
+      }, "*");
     } catch (e) { /* ignore */ }
   }
 
   function handle(url, text) {
     if (!url || typeof text !== "string" || text.length < 80) return;
-    if (!/search/i.test(url)) return;
+    // Search/layout/recommendation responses carry clean product data.
+    // Other endpoints are ignored so banners/analytics never become products.
+    if (!/search|feed|layout|collection|plp|home|buy-again|get_page|listing|widget/i.test(url)) return;
     let data;
     try { data = JSON.parse(text); } catch (e) { return; }
     let products = [];
@@ -83,4 +91,21 @@
       return origSend.apply(this, arguments);
     };
   }
+
+  /* ----- SPA navigation notifications ----- */
+  function notifyNav() {
+    try {
+      window.postMessage({ __pricePanel: true, type: "NAV", pageUrl: location.href }, "*");
+    } catch (e) { /* ignore */ }
+  }
+  ["pushState", "replaceState"].forEach(function (fn) {
+    const orig = history[fn];
+    if (typeof orig !== "function") return;
+    history[fn] = function () {
+      const res = orig.apply(this, arguments);
+      notifyNav();
+      return res;
+    };
+  });
+  window.addEventListener("popstate", notifyNav);
 })();
